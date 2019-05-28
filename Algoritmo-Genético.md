@@ -165,3 +165,21 @@ Função responsável por capturar a melhor fitness da população.
     best = property(**best())
 
 # Resultados
+
+Estes resultados foram obtidos após a execução do algoritmo seguindo o que foi pedido no trabalho. Tamanho da população 4 e variar na quantidade de gerações, 5 e 10.
+
+## 5 gerações
+
+MELHOR X = 
+MELHOR FITNESS = 
+
+
+## 10 gerações
+
+MELHOR X = 
+MELHOR FITNESS = 
+
+## 100 gerações
+
+MELHOR X = 
+MELHOR FITNESS = 
