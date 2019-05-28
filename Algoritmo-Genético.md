@@ -3,6 +3,15 @@ Um algoritmo genético (AG) é uma técnica de busca utilizada na ciência da co
 # Explanação
 A seguir, uma breve explicação de como funciona o algoritmo.
 
+Primeiramente é inicializada as variáveis.
+    
+    TAM_POPULACAO = int(sys.argv[1])
+    NR_GERACOES = int(sys.argv[2])
+    TX_CROSSOVER = 0.6
+    PROB_MUTACAO = 0.01
+    bin_values = (0,1)
+    limites = (-10.0,10.0)
+
 Aqui é criada a Classe Individual que representa o indivíduo da população. Que possue as variaveis score, que representa a fitnesse, o x que é a posição e o cromossomo.
 
     class Individual(object):
@@ -40,7 +49,7 @@ Cromossomo é a função responsável por criar o cromossomo do indivíduo.
             listabin.append(numero)
         return listabin
 
-Função de fitness responsável por calcular a fitnesse com base na função objetivo.
+Função de fitness responsável por calcular a fitness com base na função objetivo definida no trabalho.
 
     #fitness
     def fitness(self):
@@ -53,9 +62,7 @@ Função de fitness responsável por calcular a fitnesse com base na função ob
 
 Função de crossover de um ponto é a responsável por fazer o crossover dos individuos da população com uma dada probabilidade denominada taxa de crossover 60%.
 
-    #crossover
     def crossover_1ponto(self,other):
-        #60% de cross
         ponto = random.randint(1, tam_cromossomo - 1)
         
         def mate(p0,p1):
@@ -68,13 +75,91 @@ Função de crossover de um ponto é a responsável por fazer o crossover dos in
         return mate(self,other), mate(other,self)
 
 A função mutação inverte os valores dos bits, e é aplicada com taxa de mutação (~1%), em cada um dos bits do cromossomo.
-    #mutação
+
     def mutacao(self,gene):
        	self.cromossomo[gene] = int(not self.cromossomo[gene])
 
-    #Função auxiliar para copiar o individuo
-    def copy(self):
-        clone = self.__class__(self.cromossomo[:])
-        clone.score = self.score
-        clone.x = self.x
-        return clone
+Aqui é criada a classe responsável por representar a lógica do algoritmo. Inicialmente para cria-la é necessário passar p tamanho da população, a quantidade de gerações, a taxa de crossover e a taxa de mutação.
+
+    class AlgoritmoGenetico(object):
+
+        result = {}
+
+        def __init__(self, tam_populacao, max_geracoes, tx_crossover, tx_mutacao):
+            self.tam_populacao = tam_populacao
+            self.max_geracoes = max_geracoes
+            self.tx_crossover = tx_crossover
+            self.tx_mutacao = tx_mutacao
+            self.populacao = self._criaPopulacao()
+
+            #inicia o cálculo de fitness 
+            for individual in self.populacao:
+                individual.fitness()
+
+            #Inicialização da geração
+            self.geracao = 0
+
+Aqui é criada a função step que executa o passo a passo do algoritmo.
+
+    def step(self):
+        #Ordenação dos individuos segundo o score
+        self.auxSort()
+        self._crossover()
+        self.geracao += 1
+        #self.report()
+        self.report2()
+
+Aqui é criada a função que faz o crossover na população toda.
+
+    def _crossover(self):
+        #Elistismo
+        next_population = [self.best.copy()]
+        while len(next_population) < self.tam_populacao:
+            mate1 = self._select()
+            if random.random() < self.tx_crossover:
+                mate2 = self._select()
+                offspring = mate1.crossover_1ponto(mate2)
+            else:
+                #copia o individuo
+                offspring = [mate1.copy()]
+            for individual in offspring:
+                self._mutate(individual)
+                individual.fitness()
+                next_population.append(individual)
+        self.populacao = next_population[:self.tam_populacao]
+
+Aqui é definida a função seleção por Torneio, onde um número n de indivíduos da população é escolhido aleatoriamente para formar uma sub-população temporária. Deste grupo, o indivíduo selecionado dependerá de uma probabilidade k definida previamente. 
+
+    def torneio(self):
+        k=0.75
+        for index in range(self.tam_populacao):
+            individuo1 = self.populacao[random.randint(0,self.tam_populacao-1)]
+            individuo2 = self.populacao[random.randint(0,self.tam_populacao-1)]
+            
+            if individuo1.score < individuo2.score:
+                melhor = individuo1
+                pior = individuo2
+            else:
+                pior = individuo1
+                melhor = individuo2
+
+            r = random.choice(bin_values)    
+            if r < k :
+                return melhor
+            else:
+                return pior
+
+Função responsável por aplicar a mutação na população.
+
+    def _mutate(self,individual):
+        for gene in range(tam_cromossomo):
+            if random.random() < self.tx_mutacao:
+                individual.mutacao(gene)
+
+Função responsável por capturar a melhor fitness da população.
+
+    def best():
+        def fget(self):
+            return self.populacao[0]
+        return locals()
+    best = property(**best())
