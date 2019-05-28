@@ -163,3 +163,5 @@ Função responsável por capturar a melhor fitness da população.
             return self.populacao[0]
         return locals()
     best = property(**best())
+
+# Resultados
