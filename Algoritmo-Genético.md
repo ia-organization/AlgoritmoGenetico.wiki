@@ -170,16 +170,25 @@ Estes resultados foram obtidos após a execução do algoritmo seguindo o que fo
 
 ## 5 gerações
 
+![5 gerações](https://github.com/ia-organization/AlgoritmoGenetico/blob/master/5Geracoes.JPG)
+
 MELHOR X = 0,009038
+
 MELHOR FITNESS = 3,972969
 
 
 ## 10 gerações
 
+![10 gerações](https://github.com/ia-organization/AlgoritmoGenetico/blob/master/10Geracoes.JPG)
+
 MELHOR X = 2,741632
+
 MELHOR FITNESS = 3,291651
 
 ## 100 gerações
 
+![100 gerações](https://github.com/ia-organization/AlgoritmoGenetico/blob/master/100Geracoes.JPG)
+
 MELHOR X = 1,433113
+
 MELHOR FITNESS = 1,754474
