@@ -170,16 +170,16 @@ Estes resultados foram obtidos após a execução do algoritmo seguindo o que fo
 
 ## 5 gerações
 
-MELHOR X = 
-MELHOR FITNESS = 
+MELHOR X = 0,009038
+MELHOR FITNESS = 3,972969
 
 
 ## 10 gerações
 
-MELHOR X = 
-MELHOR FITNESS = 
+MELHOR X = 2,741632
+MELHOR FITNESS = 3,291651
 
 ## 100 gerações
 
-MELHOR X = 
-MELHOR FITNESS = 
+MELHOR X = 1,433113
+MELHOR FITNESS = 1,754474
