@@ -1,6 +1,9 @@
-# Análise da Otimização usando Algoritmo Genético
-Um algoritmo genético (AG) é uma técnica de busca utilizada na ciência da computação para achar soluções aproximadas em problemas de otimização e busca, fundamentado principalmente pelo americano John Henry Holland. Algoritmos genéticos são uma classe particular de algoritmos evolutivos que usam técnicas inspiradas pela biologia evolutiva como hereditariedade, mutação, seleção natural e recombinação (ou crossing over).
+# AG - Representação números Reais
 Na representação real, os genes são representados por números reais, o que torna o algoritmo um pouco mais simples de ser implementado. Para utilizar esta representação, basicamente foram feitas alterações no código para que os genes fossem números reais, e utilizasse a mutação não uniforme.
+
+##Mutação não uniforme 
+Substitui um gene por um número extraído de uma distribuição não-uniforme.
+
 
    
     #Executa a mutação na população
